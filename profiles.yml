@@ -1,0 +1,7 @@
+dqm_cotfield:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: dqm_cotfield.duckdb
+      threads: 1

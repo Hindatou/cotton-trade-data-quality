@@ -1,0 +1,11 @@
+version: 2
+models:
+  - name: slv_flux_b_clean
+    columns:
+      - name: source_file
+        data_tests: [not_null]
+      - name: period
+        data_tests: [not_null]
+  - name: slv_flux_b_grouped
+    config: {tol: 0.5, tol_pct: 0.002, max_group_size: 12}  # tolérance : 0,5 MT ou 0,2 % du total (arrondis du PDF)
+    description: Lignes reconstruites par groupe d'exportateur (cellules fusionnées).

@@ -1,0 +1,10 @@
+rule_id,dimension,field,description,weight
+R01,completeness,exporter,Exportateur renseigné après reconstruction du groupe,2
+R02,completeness,product_origin,Origine du produit renseignée,2
+R03,completeness,qty_mts,Quantité (MT) renseignée,3
+R04,completeness,grade,Grade renseigné,1
+R05,validity,qty_mts,Quantité strictement positive et plausible (< 50 000 MT),3
+R06,validity,product_origin,Origine reconnue dans le référentiel pays,2
+R07,consistency,qty_mts,Somme des lignes du groupe = total publié (tolérance fixée dans dbt_project.yml),3
+R08,timeliness,period,Période du fichier au plus égale au mois courant,1
+R09,consistency,qty_mts,Quantité déclarée au port = poids interne expédié (±3 %),3

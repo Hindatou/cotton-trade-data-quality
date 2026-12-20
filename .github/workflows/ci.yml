@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  dbt-and-tests:
+    runs-on: ubuntu-latest
+    env:
+      DBT_PROFILES_DIR: .
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: dbt build (seeds, Bronze → Silver → Gold, data tests)
+        run: dbt build
+
+      - name: Unit tests (pytest)
+        run: python -m pytest tests_py -v
+
+      - name: Show batch quality scores
+        run: |
+          python -c "
+          import duckdb; c = duckdb.connect('dqm_cotfield.duckdb', read_only=True)
+          print(c.sql('select port, period, n_rows, batch_score, status, gap_vs_published_mt from fct_dq_batch_score order by 1, 2').df().to_string())
+          print(c.sql('select * from rec_internal_vs_port order by period').df().to_string())
+          "

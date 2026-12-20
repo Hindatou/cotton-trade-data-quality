@@ -1,0 +1,29 @@
+name: dqm_cotfield
+version: '1.0'
+config-version: 2
+profile: dqm_cotfield
+
+vars:
+  raw_glob: "data/sample/*.csv"   # one CSV per port and month: <port>_<YYYY-MM>.csv
+                                  # real data: dbt build --vars '{raw_glob: "data/raw/*.csv"}'
+  tolerance_group_mt: 0.5         # tolérance somme des lignes vs total (MT)
+  seuil_vert: 90
+  seuil_orange: 70
+  ecart_orange_pct: 0.01          # écart tonnage lignes vs total publié : > 1 % => ORANGE
+  ecart_rouge_pct: 0.05           # > 5 % => ROUGE
+  ratio_balles_mt: 4.593          # ratio balles / MT observé (test de cohérence, voir Gold)
+  company_name: "GOLDLEAF COTTON SARL"   # exportateur dont on réconcilie les poids internes (fictif)
+  internal_shipments_path: "data/sample/internal/internal_shipments.csv"   # réel : data/raw/internal/...
+  tol_internal_pct: 0.03          # tolérance poids internes vs port : ±3 %
+
+models:
+  dqm_cotfield:
+    bronze: {+materialized: view}
+    silver: {+materialized: table}
+    gold:   {+materialized: table}
+seeds:
+  dqm_cotfield:
+    +quote_columns: false
+
+flags:
+  send_anonymous_usage_stats: false

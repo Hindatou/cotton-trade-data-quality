@@ -1,0 +1,18 @@
+version: 2
+models:
+  - name: fct_dq_batch_score
+    columns:
+      - name: batch_score
+        data_tests:
+          - not_null
+  - name: dq_rule_results
+    columns:
+      - name: rule_id
+        data_tests:
+          - accepted_values: {arguments: {values: ['R01','R02','R03','R04','R05','R06','R07','R08','R09']}}
+  - name: rec_internal_vs_port
+    description: Réconciliation des poids internes (logiciel de l'entreprise) avec les quantités déclarées au port.
+    columns:
+      - name: rec_status
+        data_tests:
+          - accepted_values: {arguments: {values: ['OK','ECART','ABSENT_PORT','ABSENT_INTERNE']}}

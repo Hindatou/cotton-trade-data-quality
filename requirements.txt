@@ -1,0 +1,6 @@
+# Python 3.12 requis (dbt-core ne supporte pas encore 3.14 : erreur mashumaro)
+dbt-core==1.12.6
+dbt-duckdb==1.11.1
+pdfplumber
+pandas
+pytest

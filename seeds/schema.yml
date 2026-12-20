@@ -1,0 +1,10 @@
+version: 2
+seeds:
+  - name: ref_countries
+    columns:
+      - name: country
+        data_tests: [unique, not_null]
+  - name: ref_rules
+    columns:
+      - name: rule_id
+        data_tests: [unique, not_null]
