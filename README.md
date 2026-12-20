@@ -169,7 +169,7 @@ Current limits and next steps:
 - Next: a dashboard on top of the Gold layer, and scheduled runs when a new report lands.
 
 ## Author
-**Hindatou KARAMBIRI**: Data Analyst / Junior Data Engineer, Paris
+**Hindatou KARAMBIRI**: Data Engineer, Paris
 [LinkedIn](https://www.linkedin.com/in/hindatou-karambiri-74646217a/) · [GitHub](https://github.com/Hindatou)
 
 ---
